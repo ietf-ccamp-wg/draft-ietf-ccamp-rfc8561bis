@@ -1,11 +1,11 @@
-name: Update Minutes README
+name: Update Minutes README and Archive
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'minutes/*.md'
+      - 'minutes/**/*.md'
       - '!minutes/README.md'
   workflow_dispatch:
 
@@ -13,28 +13,40 @@ permissions:
   contents: write
 
 jobs:
-  update-readme:
+  update-readme-and-archive:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate minutes/README.md
+      - name: Archive older minutes and generate minutes/README.md
         run: |
           python3 - << 'EOF'
           import os
           import re
+          import shutil
 
           minutes_dir = "minutes"
+          archive_dir = os.path.join(minutes_dir, "archive")
           readme_path = os.path.join(minutes_dir, "README.md")
+
+          os.makedirs(archive_dir, exist_ok=True)
 
           # Match YYYY-MM-DD.md and variants like YYYY-MM-DD-v01.md
           pattern = re.compile(r"^\d{4}-\d{2}-\d{2}.*\.md$")
 
-          files = sorted(
-              [f for f in os.listdir(minutes_dir) if pattern.match(f)],
-              reverse=True
-          )
+          # Collect all matching files currently in minutes/ and minutes/archive/
+          all_files = {}
+          for filename in os.listdir(minutes_dir):
+              if pattern.match(filename):
+                  all_files[filename] = os.path.join(minutes_dir, filename)
+
+          for filename in os.listdir(archive_dir):
+              if pattern.match(filename):
+                  all_files[filename] = os.path.join(archive_dir, filename)
+
+          # Sort newest first
+          sorted_names = sorted(all_files.keys(), reverse=True)
 
           lines = [
               "# Meeting Minutes",
@@ -43,20 +55,34 @@ jobs:
               ""
           ]
 
-          for filename in files:
+          for idx, filename in enumerate(sorted_names):
+              current_path = all_files[filename]
               display_name = filename[:-3]  # Strip .md extension
-              lines.append(f"- [{display_name}](./{filename})")
+
+              if idx == 0:
+                  # Keep only the latest file in minutes/
+                  target_path = os.path.join(minutes_dir, filename)
+                  rel_link = f"./{filename}"
+                  lines.append(f"- **Latest:** [{display_name}]({rel_link})")
+              else:
+                  # Move all older files into minutes/archive/
+                  target_path = os.path.join(archive_dir, filename)
+                  rel_link = f"./archive/{filename}"
+                  lines.append(f"- [{display_name}]({rel_link})")
+
+              if current_path != target_path:
+                  shutil.move(current_path, target_path)
 
           with open(readme_path, "w", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
           EOF
 
-      - name: Commit and push updated README.md
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add minutes/README.md
+          git config user.email "41898282+github-actions[bot]@://github.com"
+          git add minutes/
           if ! git diff --staged --quiet; then
-            git commit -m "docs(minutes): update reverse-chronological index"
+            git commit -m "docs(minutes): archive older minutes and update index"
             git push
           fi
