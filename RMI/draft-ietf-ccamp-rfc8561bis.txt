@@ -6,13 +6,13 @@ CCAMP Working Group                                         S. Mansfield
 Internet-Draft                                                  Ericsson
 Obsoletes: 8561 (if approved)                                 J. Ahlberg
 Intended status: Standards Track                             Ericsson AB
-Expires: 6 June 2027                                               M. Ye
+Expires: 10 June 2027                                              M. Ye
                                                      Huawei Technologies
                                                             D. Spreafico
                                                               Nokia - IT
                                                                  D. Pala
                                                            Tech Mahindra
-                                                         3 December 2026
+                                                         7 December 2026
 
 
                A YANG Data Model for Microwave Radio Link
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -860,6 +860,28 @@ Table of Contents
          description
            "Polarization - a textual description for info only.";
        }
+       leaf reference-modulation-index {
+         type uint8 {
+           range "1..16";
+         }
+         description
+           "Reference Modulation Index (RMI) is a numerical scale
+            (n=1 to 11, where n is the power index of 2 of a
+            modulation format with 2^n different states) which
+            representes the minimum spectrum efficiency class to
+            be fulfilled by the radio link configuration,
+            as defined in ETSI EN 302 217-2.
+            The reference modulation index identifies the
+            minimum spectrum efficiency class and the associated
+            characteristics (i.e. system capacity, spectral
+            efficiency class, RF spectrum mask over a given channel
+            separation) to be used (i.e. declared in the licensing
+            process) in the link per link coordination analysis.
+            In cases where there are two subclasses A and B, the
+            assumption is that the radio link configuration should
+            fulfill both classes.
+          ";
+       }
        choice power-mode {
          mandatory true;
          description
@@ -990,23 +1012,6 @@ Table of Contents
                "Selected maximum coding/modulation.
                 Adaptive coding/modulation shall not go
                 above this value.";
-           }
-           leaf reference-modulation {
-             type identityref {
-               base mw-types:coding-modulation;
-             }
-             description
-               "the reference-modulation is the coding modulation to be
-                used in the reference mode, as defined in
-                ETSI EN 302 217-1 V3.2.2 (2020-02).
-                The reference mode identifies the operative mode which
-                characteristics (i.e. system capacity, spectral
-                efficiency class over a given channel separation) are
-                used (i.e. declared in the licensing process) in the
-                link per link coordination analysis. Its value has to be
-                between the 'selected-min-acm' and the
-                'selected-max-acm' attribute's values.
-               ";
            }
          }
        }

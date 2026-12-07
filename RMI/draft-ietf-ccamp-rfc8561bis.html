@@ -24,17 +24,17 @@ make it available for other interface types as well. This document obsoletes RFC
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-ccamp-rfc8561bis.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1054,7 +1054,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Mansfield, et al.</td>
-<td class="center">Expires 6 June 2027</td>
+<td class="center">Expires 10 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1070,12 +1070,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc8561" class="eref">8561</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-03" class="published">3 December 2026</time>
+<time datetime="2026-12-07" class="published">7 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1145,7 +1145,7 @@ make it available for other interface types as well. This document obsoletes RFC
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2048,6 +2048,28 @@ module ietf-microwave-radio-link {
       description
         "Polarization - a textual description for info only.";
     }
+    leaf reference-modulation-index {
+      type uint8 {
+        range "1..16";
+      }
+      description
+        "Reference Modulation Index (RMI) is a numerical scale
+         (n=1 to 11, where n is the power index of 2 of a
+         modulation format with 2^n different states) which
+         representes the minimum spectrum efficiency class to
+         be fulfilled by the radio link configuration,
+         as defined in ETSI EN 302 217-2.
+         The reference modulation index identifies the
+         minimum spectrum efficiency class and the associated
+         characteristics (i.e. system capacity, spectral
+         efficiency class, RF spectrum mask over a given channel
+         separation) to be used (i.e. declared in the licensing
+         process) in the link per link coordination analysis.
+         In cases where there are two subclasses A and B, the
+         assumption is that the radio link configuration should
+         fulfill both classes.
+       ";
+    }
     choice power-mode {
       mandatory true;
       description
@@ -2178,23 +2200,6 @@ module ietf-microwave-radio-link {
             "Selected maximum coding/modulation.
              Adaptive coding/modulation shall not go
              above this value.";
-        }
-        leaf reference-modulation {
-          type identityref {
-            base mw-types:coding-modulation;
-          }
-          description
-            "the reference-modulation is the coding modulation to be
-             used in the reference mode, as defined in
-             ETSI EN 302 217-1 V3.2.2 (2020-02).
-             The reference mode identifies the operative mode which
-             characteristics (i.e. system capacity, spectral
-             efficiency class over a given channel separation) are
-             used (i.e. declared in the licensing process) in the
-             link per link coordination analysis. Its value has to be
-             between the 'selected-min-acm' and the
-             'selected-max-acm' attribute's values.
-            ";
         }
       }
     }
