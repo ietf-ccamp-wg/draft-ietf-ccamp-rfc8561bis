@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-04T00:48:31.922375+00:00",
+  "timestamp": "2026-12-08T10:41:11.154907+00:00",
   "repo": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
   "labels": [
     {
@@ -4978,6 +4978,32 @@
           ]
         }
       ]
+    },
+    {
+      "number": 69,
+      "id": "PR_kwDOHLTwws8AAAABUz2ooQ",
+      "title": "#16 Reference Modulation Index",
+      "url": "https://github.com/ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis/pull/69",
+      "state": "OPEN",
+      "author": "JonasAhl",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Addition of Reference Modulation index and removal of the previous proposal of reference modulation.",
+      "createdAt": "2026-12-07T12:36:07Z",
+      "updatedAt": "2026-12-07T14:34:08Z",
+      "baseRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
+      "baseRefName": "main",
+      "baseRefOid": "1489259465e6654d18e3202160fabf78ee53f76b",
+      "headRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
+      "headRefName": "RMI",
+      "headRefOid": "de158dc435aa670fd4ae9238e2df5947a7c4c375",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
