@@ -6,13 +6,13 @@ CCAMP Working Group                                         S. Mansfield
 Internet-Draft                                                  Ericsson
 Obsoletes: 8561 (if approved)                                 J. Ahlberg
 Intended status: Standards Track                             Ericsson AB
-Expires: 10 June 2027                                              M. Ye
+Expires: 13 June 2027                                              M. Ye
                                                      Huawei Technologies
                                                             D. Spreafico
                                                               Nokia - IT
                                                                  D. Pala
                                                            Tech Mahindra
-                                                         7 December 2026
+                                                        10 December 2026
 
 
                A YANG Data Model for Microwave Radio Link
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -865,9 +865,9 @@ Table of Contents
            range "1..16";
          }
          description
-           "Reference Modulation Index (RMI) is a numerical scale
-            where n is the power index of 2 of a modulation format
-            with 2^n different states which representes the minimum
+           "Reference Modulation Index (RMI) is the logarithm base
+            two of the number of points in the transmitted
+            constellation, which representes the minimum
             spectrum efficiency class to be fulfilled by the radio
             link configuration, as defined in ETSI EN 302 217-1
             v3.4.1 and ETSI EN 302 217-2 v3.4.1.
