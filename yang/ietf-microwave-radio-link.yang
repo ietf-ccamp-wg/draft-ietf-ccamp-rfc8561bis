@@ -472,9 +472,9 @@ module ietf-microwave-radio-link {
         range "1..16";
       }
       description
-        "Reference Modulation Index (RMI) is a numerical scale
-         where n is the power index of 2 of a modulation format
-         with 2^n different states which representes the minimum
+        "Reference Modulation Index (RMI) is the logarithm base
+         two of the number of points in the transmitted
+         constellation, which representes the minimum
          spectrum efficiency class to be fulfilled by the radio
          link configuration, as defined in ETSI EN 302 217-1
          v3.4.1 and ETSI EN 302 217-2 v3.4.1.
