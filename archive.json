@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T10:41:11.154907+00:00",
+  "timestamp": "2026-12-10T14:07:37.578704+00:00",
   "repo": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
   "labels": [
     {
@@ -166,7 +166,7 @@
       ],
       "body": "Consider including support for BCA in the update.\r\nCheck previous discussion on this. See issue #1.",
       "createdAt": "2022-04-21T10:49:05Z",
-      "updatedAt": "2026-10-29T16:12:58Z",
+      "updatedAt": "2026-12-10T08:55:59Z",
       "closedAt": null,
       "comments": [
         {
@@ -497,6 +497,13 @@
           "body": "See also https://github.com/samans/draft-ybam-rfc8561bis/issues/2#issuecomment-2609488890 where Italo shared the last slides (v05) with all naming definition",
           "createdAt": "2026-10-29T16:07:07Z",
           "updatedAt": "2026-10-29T16:12:58Z"
+        },
+        {
+          "author": "JonasAhl",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Sorry for bringing up this so late in the process, but I think it is a mistake to change the original definition of RLT into something different that also models another much looser connection between multiple microwave nodes.\n\nToday RLT represents a tight coupling of CTs predominantly within a single node supporting bonding, protection switching, coordinated link behavior on the radio level.\nBCA across multiple nodes constitutes a very different & looser type of coupling between traffic streams that are distributed across different nodes and there is no coupling on the radio level. This type of coupling is rather to be seen as a special (improved) variant of LAG and as I see it should not be included in and change the definition of RLT.\nThis is how BCA across multiple nodes is implemented in our system. If it is implemented in other ways in other systems, then that might be an indication of that this specific feature is not aligned well enough to become part of a standard model.\n",
+          "createdAt": "2026-12-10T08:55:59Z",
+          "updatedAt": "2026-12-10T08:55:59Z"
         }
       ]
     },
@@ -4915,7 +4922,7 @@
     {
       "number": 67,
       "id": "PR_kwDOHLTwws8AAAABNDiiLg",
-      "title": "#2 add new Augment and new Leaf",
+      "title": "#2 Band & Carrier Aggregation",
       "url": "https://github.com/ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis/pull/67",
       "state": "OPEN",
       "author": "mamali68",
@@ -4926,7 +4933,7 @@
       "labels": [],
       "body": "To implement the changes in #2 \n\n`+--rw local-child-rlt?            -> /if:interfaces/interface/name\n`\n.\n.\n.\n\n\n```\naugment /if:interfaces/if:interface:\n    +--rw remote-child-rlt?    -> /if:interfaces/interface/name\n    +--rw remote-parent-rlt?   -> /if:interfaces/interface/name\n```",
       "createdAt": "2026-11-05T11:53:02Z",
-      "updatedAt": "2026-11-16T10:56:58Z",
+      "updatedAt": "2026-12-10T10:31:25Z",
       "baseRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
       "baseRefName": "main",
       "baseRefOid": "b47456377643a515c1061931e5b485615d39f896",
@@ -4991,13 +4998,13 @@
       "labels": [],
       "body": "Addition of Reference Modulation index and removal of the previous proposal of reference modulation.",
       "createdAt": "2026-12-07T12:36:07Z",
-      "updatedAt": "2026-12-07T14:34:08Z",
+      "updatedAt": "2026-12-10T10:27:14Z",
       "baseRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
       "baseRefName": "main",
       "baseRefOid": "1489259465e6654d18e3202160fabf78ee53f76b",
       "headRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
       "headRefName": "RMI",
-      "headRefOid": "de158dc435aa670fd4ae9238e2df5947a7c4c375",
+      "headRefOid": "aa8ce122a827245d4f2f2dc6743232135cde5251",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
