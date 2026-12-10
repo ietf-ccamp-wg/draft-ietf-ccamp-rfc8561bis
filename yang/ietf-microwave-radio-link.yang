@@ -1153,6 +1153,39 @@ module ietf-microwave-radio-link {
           "Association to a MIMO group if used in the radio
            link terminal.";
       }
-    }
   }
+  /*
+   * Hierarchical Radio Link Terminal (HRLT)
+   */
+
+  augment "/if:interfaces/if:interface" {
+    when "derived-from-or-self(if:type,"
+       + "'ianaift:microwaveHierarchicalRadioLinkTerminal')";
+    description
+      "Addition of data nodes for the hierarchical radio link 
+       terminal to the standard Interface data model, for 
+       interfaces of the type 
+       'microwaveHierarchicalRadioLinkTerminal'.";
+    leaf id {
+      type string;
+      description
+        "Descriptive identity of the hierarchical radio link
+         terminal.";
+    }
+    leaf-list hrlt-members {
+      type if:interface-ref;
+      must "not(derived-from-or-self(/if:interfaces/if:interface"
+         + "[if:name = current()]"
+         + "/if:type, 'ianaift:microwaveCarrierTermination'))" {
+        description
+          "The type of interface must not be
+           'microwaveCarrierTermination'.";
+      }
+      min-elements 1;
+      description
+        "A list of references to interfaces included in the
+         hierarchical radio link terminal. Cannot include
+         interfaces of type microwaveCarrierTermination";
+    }
+  }  
 }
