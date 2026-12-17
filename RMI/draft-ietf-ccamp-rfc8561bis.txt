@@ -879,7 +879,7 @@ Table of Contents
             process) in the link per link coordination analysis.
             In cases where there are two subclasses A and B, the
             assumption is that the interface should fulfill both
-            classes."
+            classes.";
        }
        choice power-mode {
          mandatory true;
