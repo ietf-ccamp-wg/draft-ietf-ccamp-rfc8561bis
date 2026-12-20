@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T14:07:37.578704+00:00",
+  "timestamp": "2026-12-20T04:38:36.425013+00:00",
   "repo": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
   "labels": [
     {
@@ -166,7 +166,7 @@
       ],
       "body": "Consider including support for BCA in the update.\r\nCheck previous discussion on this. See issue #1.",
       "createdAt": "2022-04-21T10:49:05Z",
-      "updatedAt": "2026-12-10T08:55:59Z",
+      "updatedAt": "2026-12-17T15:39:38Z",
       "closedAt": null,
       "comments": [
         {
@@ -504,6 +504,13 @@
           "body": "Sorry for bringing up this so late in the process, but I think it is a mistake to change the original definition of RLT into something different that also models another much looser connection between multiple microwave nodes.\n\nToday RLT represents a tight coupling of CTs predominantly within a single node supporting bonding, protection switching, coordinated link behavior on the radio level.\nBCA across multiple nodes constitutes a very different & looser type of coupling between traffic streams that are distributed across different nodes and there is no coupling on the radio level. This type of coupling is rather to be seen as a special (improved) variant of LAG and as I see it should not be included in and change the definition of RLT.\nThis is how BCA across multiple nodes is implemented in our system. If it is implemented in other ways in other systems, then that might be an indication of that this specific feature is not aligned well enough to become part of a standard model.\n",
           "createdAt": "2026-12-10T08:55:59Z",
           "updatedAt": "2026-12-10T08:55:59Z"
+        },
+        {
+          "author": "JonasAhl",
+          "authorAssociation": "COLLABORATOR",
+          "body": "After some more thinking & discussion, I think that my previous comment is actually more about what type of solution we try to model. There are (at least) two different approaches which leads to different models (inside or outside the scope of RFC 8561) and the proposal in the pull-request is according to my view a mix of them both.\n\nI've tried to explain and visualize this in the following slides:\n[Key Concepts - Bonding BCA v5.pptx](https://github.com/user-attachments/files/36507932/Key.Concepts.-.Bonding.BCA.v5.pptx)\n\n\n",
+          "createdAt": "2026-12-17T15:39:37Z",
+          "updatedAt": "2026-12-17T15:39:37Z"
         }
       ]
     },
@@ -4991,25 +4998,35 @@
       "id": "PR_kwDOHLTwws8AAAABUz2ooQ",
       "title": "#16 Reference Modulation Index",
       "url": "https://github.com/ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis/pull/69",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "JonasAhl",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Addition of Reference Modulation index and removal of the previous proposal of reference modulation.",
       "createdAt": "2026-12-07T12:36:07Z",
-      "updatedAt": "2026-12-10T10:27:14Z",
+      "updatedAt": "2026-12-17T10:29:06Z",
       "baseRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
       "baseRefName": "main",
       "baseRefOid": "1489259465e6654d18e3202160fabf78ee53f76b",
       "headRepository": "ietf-ccamp-wg/draft-ietf-ccamp-rfc8561bis",
       "headRefName": "RMI",
-      "headRefOid": "aa8ce122a827245d4f2f2dc6743232135cde5251",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
+      "headRefOid": "30fb9445cb6d5db461dfdd3656da5ba4e8a45466",
+      "closedAt": "2026-12-17T10:29:06Z",
+      "mergedAt": "2026-12-17T10:29:06Z",
+      "mergedBy": "samans",
+      "mergeCommit": {
+        "oid": "f79c71886e64781cbdbf56ac4db59f455018695b"
+      },
+      "comments": [
+        {
+          "author": "samans",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Updated description text: \r\n\"Reference Modulation Index (RMI) is a numerical scale\r\n         where n is the power index of 2 of a modulation format\r\n         with 2^n different states which represents the minimum\r\n         spectrum efficiency class to be fulfilled by the\r\n         interface, as defined in ETSI EN 302 217-1\r\n         v3.4.1 and ETSI EN 302 217-2 v3.4.1.\r\n         The reference modulation index identifies the \r\n         minimum spectrum efficiency class and the associated\r\n         characteristics (i.e. system capacity, spectral\r\n         efficiency class, RF spectrum mask over a given channel\r\n         separation) to be used (i.e. declared in the licensing\r\n         process) in the link per link coordination analysis.\r\n         In cases where there are two subclasses A and B, the\r\n         assumption is that the interface should fulfill both\r\n         classes.\"",
+          "createdAt": "2026-12-17T10:17:37Z",
+          "updatedAt": "2026-12-17T10:17:37Z"
+        }
+      ],
       "reviews": []
     }
   ]
